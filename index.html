@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Johann Morales Música</title>
+<meta name="claude:search" content="Sitio web de un productor musical y director de banda con base en Miami. Muestra sus producciones para escuchar, su perfil con nominaciones al Latin Grammy, servicios, una galería de fotos en tarima y un formulario de contacto. Diseño moderno en azul oscuro con fotos de concierto, en español e inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a producer's site, modern, confident, night-stage energy
+   IDEA a studio console at night: deep blue room, glowing blue meters, his stage photos as the light
+   PICTURE full-bleed concert photo of Johann with his name set over the dark lower edge
+   COLOUR deep blue-black #050a1a ground, electric blue #2d6bff, ice #7cc4ff accent, white ink
+   TYPE Manrope 800 for names and headings + Inter for text
+   LAYOUT photo hero with name bottom-left; music player right under it; phone: photo, name, buttons, player */
+:root{color-scheme:dark;--bg:#050a1a;--panel:#0b1531;--line:rgba(160,190,255,.16);--blue:#2d6bff;--ice:#7cc4ff;--ink:#eef3ff;--soft:#a8b6d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,50px)}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;border:1.5px solid var(--blue);cursor:pointer;font:700 16px Manrope,sans-serif;color:var(--ink);background:none}
+.btn.fill{background:var(--blue);box-shadow:0 0 0 0 rgba(45,107,255,.5)}
+.btn.fill:hover{box-shadow:0 0 28px 2px rgba(45,107,255,.55)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;background:rgba(5,10,26,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 20px Manrope,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--ice);font-weight:800}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;color:var(--soft);border:0;min-height:36px;min-width:46px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:700px){.links{order:3;width:100%;justify-content:space-between;gap:6px;font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">Johann <b>Morales</b></a>
+  <div class="links">
+    <a href="#musica"><span lang="es">Música</span><span lang="en">Music</span></a>
+    <a href="#perfil"><span lang="es">Perfil</span><span lang="en">About</span></a>
+    <a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+    <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;padding-top:120px;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 28%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,10,26,.35) 0%,rgba(5,10,26,0) 30%,rgba(5,10,26,.55) 62%,var(--bg) 100%),linear-gradient(90deg,rgba(5,10,26,.75),rgba(5,10,26,0) 60%),linear-gradient(0deg,rgba(45,107,255,.18),rgba(45,107,255,.18))}
+.hero h1{font-size:clamp(56px,10vw,132px);letter-spacing:-.045em;line-height:.95}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.roles span{border:1px solid rgba(124,196,255,.45);background:rgba(45,107,255,.16);backdrop-filter:blur(6px);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 15px Manrope,sans-serif}
+.hero p{color:#d3ddf5;font-size:18px;max-width:46ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<header class="band hero" id="inicio">
+  <img src="hero.jpg" alt="Johann Morales en tarima frente a sus teclados">
+  <div class="wrap" style="width:100%">
+    <h1>Johann<br>Morales</h1>
+    <div class="roles"><span><span lang="es">Productor musical</span><span lang="en">Music producer</span></span><span><span lang="es">Director de banda</span><span lang="en">Band director</span></span></div>
+    <p><span lang="es">Producción, arreglos y dirección musical desde Miami. Dos veces nominado al Latin Grammy.</span><span lang="en">Production, arranging and musical direction from Miami. Two-time Latin Grammy nominee.</span></p>
+    <div class="cta">
+      <a class="btn fill" href="#musica"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg><span lang="es">Escuchar su música</span><span lang="en">Listen to his work</span></a>
+      <a class="btn" href="#contacto"><span lang="es">Trabajar con Johann</span><span lang="en">Work with Johann</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.music{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:stretch;margin-top:32px}
+.stage{position:relative;border-radius:18px;overflow:hidden;min-height:400px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel) 8%,rgba(11,21,49,.2) 70%)}
+.stage .now{position:relative;z-index:1;padding:26px}
+.stage small{color:var(--ice);font-weight:600}
+.stage h3{font-size:clamp(28px,3.4vw,40px);margin:6px 0 4px}
+.stage .by{color:var(--soft);margin:0 0 18px}
+.meter{display:flex;align-items:flex-end;gap:4px;height:44px;margin-bottom:20px}
+.meter i{flex:1;max-width:8px;background:linear-gradient(0deg,var(--blue),var(--ice));border-radius:2px;height:20%;animation:eq 1.1s ease-in-out infinite alternate;animation-play-state:paused}
+.playing .meter i{animation-play-state:running}
+@keyframes eq{to{height:100%}}
+.stage iframe{position:relative;z-index:1;width:100%;aspect-ratio:16/9;border:0;display:block}
+.list{display:grid;gap:10px;align-content:start}
+.trk{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.trk:hover,.trk[aria-current=true]{border-color:var(--blue);background:rgba(45,107,255,.10)}
+.trk{grid-template-columns:64px minmax(0,1fr) auto}
+.trk .pl{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;display:grid;background:var(--panel)}
+.trk .pl>*{grid-area:1/1}
+.trk .pl img{width:100%;height:100%;object-fit:cover}
+.trk .pl i{display:grid;place-items:center;background:rgba(5,10,26,.55);opacity:0;transition:opacity .2s}
+.trk:hover .pl i,.trk[aria-current=true] .pl i{opacity:1}
+.gen{display:grid;place-items:center;width:100%;height:100%;font:800 22px Manrope,sans-serif;color:#fff;background:radial-gradient(circle at 30% 25%,var(--c),#0b1531 75%)}
+.art{width:clamp(120px,30%,180px);aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);margin-bottom:18px;display:grid}
+.art img{width:100%;height:100%;object-fit:cover}
+.art .gen{font-size:44px}
+.trk b{display:block;font:800 18px Manrope,sans-serif}
+.trk span.m{color:var(--soft);font-size:14px}
+.trk em{font-style:normal;font-size:13px;color:var(--ice);border:1px solid rgba(124,196,255,.35);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:600 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.morebtn{margin:12px 0 4px;min-height:44px;width:100%;border-radius:12px;border:1px dashed rgba(124,196,255,.4);background:none;color:var(--ice);font:700 15px Manrope,sans-serif;cursor:pointer}
+.morebtn[hidden]{display:none}
+.plats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.plats a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--soft);font-weight:600}
+.plats a:hover{color:var(--ink);border-color:var(--ice)}
+@media(max-width:860px){.music{grid-template-columns:1fr}.stage{min-height:320px}}
+@media(max-width:480px){.trk{grid-template-columns:52px minmax(0,1fr)}.trk .pl{width:52px;height:52px}.trk em{grid-column:2;justify-self:start}}
+</style>
+<section class="band" id="musica" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+  <h2><span lang="es">Escucha lo que ha producido</span><span lang="en">Hear what he’s produced</span></h2>
+  <p class="lead"><span lang="es">Discos y canciones con su crédito como productor, compositor o arreglista, de Ricardo Montaner y Marc Anthony a Luis Enrique y Ronald Borjas.</span><span lang="en">Records and songs with his credit as producer, songwriter or arranger, from Ricardo Montaner and Marc Anthony to Luis Enrique and Ronald Borjas.</span></p>
+  <div class="music">
+    <div class="stage" id="stage">
+      <img src="g-spot.jpg" alt="">
+      <div class="now" id="now"></div>
+    </div>
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
+      <div class="list" id="list"></div>
+      <button class="morebtn" id="more"><span lang="es"></span><span lang="en"></span></button>
+      <div class="plats">
+        <a href="https://open.spotify.com/search/Johann%20Morales" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/results?search_query=Johann+Morales+productor" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.apple.com/us/search?term=Johann%20Morales" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.stats{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(45,107,255,.12),rgba(45,107,255,0))}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:28px}
+.stat b{display:block;font:800 clamp(34px,4vw,48px)/1 Manrope,sans-serif;letter-spacing:-.03em;color:var(--ice);margin-bottom:6px}
+.stat span{color:var(--soft)}
+</style>
+<section class="band stats" style="padding-block:40px"><div class="wrap">
+  <div class="stat"><b>2×</b><span lang="es">nominado al Latin Grammy</span><span lang="en">Latin Grammy nominee</span></div>
+  <div class="stat"><b>El Que Te Amaba</b><span lang="es">su canción en “Pa’lla Voy” de Marc Anthony</span><span lang="en">his song on Marc Anthony’s “Pa’lla Voy”</span></div>
+  <div class="stat"><b>Miami</b><span lang="es">estudio y tarima, local o a distancia</span><span lang="en">studio and stage, local or remote</span></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
+.about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.about p{color:var(--soft);max-width:60ch}
+.noms{display:grid;gap:12px;margin-top:26px}
+.nom{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.nom .y{font:800 22px Manrope,sans-serif;color:var(--ice);white-space:nowrap}
+.nom b{display:block;font:700 17px Manrope,sans-serif}
+.nom span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="perfil" style="padding-top:clamp(48px,7vw,104px)"><div class="wrap about">
+  <figure><img src="g-hand.jpg" alt="Johann Morales dirigiendo la banda desde los teclados"></figure>
+  <div>
+    <h2><span lang="es">El que arma el sonido y dirige la banda</span><span lang="en">The one who shapes the sound and leads the band</span></h2>
+    <p><span lang="es">Johann Morales es productor musical y director de banda radicado en Miami. Desde el estudio construye canciones de principio a fin, y en tarima dirige a los músicos desde los teclados, con el show programado y bajo control.</span><span lang="en">Johann Morales is a Miami-based music producer and band director. In the studio he builds songs from start to finish, and on stage he leads the musicians from behind the keys, with the whole show programmed and under control.</span></p>
+    <p><span lang="es">Su trabajo ha sido reconocido dos veces por la Academia Latina de la Grabación.</span><span lang="en">His work has been recognized twice by the Latin Recording Academy.</span></p>
+    <div class="noms">
+      <div class="nom"><span class="y">2022</span><div><b><span lang="es">Álbum del Año</span><span lang="en">Album of the Year</span></b><span lang="es">“Pa’lla Voy”, Marc Anthony, con su canción “El Que Te Amaba” · 23.ª entrega del Latin Grammy</span><span lang="en">Marc Anthony’s “Pa’lla Voy”, featuring his song “El Que Te Amaba” · 23rd Latin Grammy Awards</span></div></div>
+      <div class="nom"><span class="y">2014</span><div><b><span lang="es">Mejor Canción Tropical</span><span lang="en">Best Tropical Song</span></b><span lang="es">“Te Doy Mi Voz” · 15.ª entrega del Latin Grammy</span><span lang="en">“Te Doy Mi Voz” · 15th Latin Grammy Awards</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.svc{background:#eef3ff;color:#0a1433}
+.svc h2{color:#0a1433}
+.svc .lead{color:#3c4a6d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:32px}
+.card{background:#fff;border-radius:16px;padding:26px;border:1px solid #d5def5}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:#3c4a6d}
+.note{font-size:13px;color:#5b6789;margin:18px 0 0}
+</style>
+<section class="band svc" id="servicios"><div class="wrap">
+  <h2><span lang="es">Cómo puede ayudarte</span><span lang="en">How he can help</span></h2>
+  <p class="lead"><span lang="es">Desde la primera maqueta hasta la noche del show.</span><span lang="en">From the first demo to show night.</span></p>
+  <div class="cards" id="cards"></div>
+  <p class="note"><span lang="es">Lista de servicios de ejemplo: ajustar con Johann.</span><span lang="en">Sample list of services: confirm with Johann.</span></p>
+</div></section>
+
+<style>
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:28px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,620px);margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--ice)}
+</style>
+<section class="band" id="galeria"><div class="wrap">
+  <div class="ghead">
+    <h2><span lang="es">En tarima</span><span lang="en">On stage</span></h2>
+    <div class="arrows"><button id="gp" aria-label="Anterior">←</button><button id="gn" aria-label="Siguiente">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos">
+    <figure><img src="g-direct.jpg" alt="Johann en los teclados mientras el artista abre los brazos al público" loading="lazy"></figure>
+    <figure><img src="g-band.jpg" alt="Johann dirigiendo a la banda con percusión y guitarra" loading="lazy"></figure>
+    <figure><img src="g-spot.jpg" alt="Johann sonriendo frente a sus teclados Yamaha bajo un reflector" loading="lazy"></figure>
+    <figure><img src="g-hand.jpg" alt="Johann levantando la mano para marcar a la banda" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<style>
+.contact{background:linear-gradient(160deg,#0d1d4a,#050a1a 70%);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:rgba(5,10,26,.6);border:1px solid rgba(160,190,255,.3);border-radius:10px;padding:12px;min-height:48px;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#ok{display:none;padding:14px;border-radius:10px;background:rgba(45,107,255,.15);border:1px solid var(--blue);margin:0}
+@media(max-width:760px){.contact .wrap,.row{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contacto"><div class="wrap">
+  <div>
+    <h2><span lang="es">¿Tienes un proyecto?</span><span lang="en">Got a project?</span></h2>
+    <p class="lead"><span lang="es">Producción de un tema o un disco, dirección de banda para tu show o arreglos para tu próximo lanzamiento. Cuéntale de qué se trata.</span><span lang="en">Producing a song or an album, band direction for your show, or arrangements for your next release. Tell him about it.</span></p>
+  </div>
+  <form id="f" novalidate>
+    <div class="row">
+      <label for="nm"><span><span lang="es">Nombre</span><span lang="en">Name</span></span><input id="nm" required autocomplete="name"></label>
+      <label for="em"><span>Email</span><input id="em" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label for="tp"><span><span lang="es">Tipo de proyecto</span><span lang="en">Project type</span></span>
+        <select id="tp"><option>Producción musical / Music production</option><option>Dirección de banda / Band direction</option><option>Arreglos / Arranging</option><option>Show o evento / Show or event</option><option>Otro / Other</option></select></label>
+      <label for="dt"><span><span lang="es">Fecha aproximada</span><span lang="en">Approximate date</span></span><input id="dt" type="date"></label>
+    </div>
+    <label for="ms"><span><span lang="es">Mensaje</span><span lang="en">Message</span></span><textarea id="ms" rows="4"></textarea></label>
+    <div><button class="btn fill" type="submit"><span lang="es">Enviar</span><span lang="en">Send</span></button></div>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Johann Morales · <span lang="es">Productor musical y director de banda</span><span lang="en">Music producer and band director</span></span>
+  <span><span lang="es">Sitio y fotos por</span><span lang="en">Site and photos by</span> Sebas Photo</span>
+</div></footer>
+
+<script>
+{
+const EMAIL=''; // correo de contacto de Johann
+// Música: agrega aquí sus producciones. yt = ID del video de YouTube (opcional) para reproducir dentro de la página.
+// r: p = producción, c = composición, a = arreglos. img = ruta de la portada (ej. 'cover-1.jpg'); sin img se dibuja una portada provisional.
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const tracks=[
+ {t:'Sentimiento Venezolano',a:'Ricardo Montaner · EP',y:2026,r:['p'],url:yt('Ricardo Montaner Sentimiento Venezolano'),yt:'',img:''},
+ {t:'Cuando Tú Me Besas',a:'SBM',y:2025,r:['p','c'],url:yt('SBM Cuando Tu Me Besas'),yt:'',img:''},
+ {t:'Si Tú Me Faltas',a:'Héctor Montaner, Nacho y Jorge Luis Chacín',y:2024,r:['p','c'],url:yt('Hector Montaner Nacho Jorge Luis Chacin Si Tu Me Faltas'),yt:'',img:''},
+ {t:'Cuentas Pendientes',a:'SanLuis · álbum',y:2024,r:['p'],url:yt('SanLuis Cuentas Pendientes'),yt:'',img:''},
+ {t:'Atado a Tu Amor',a:'Ronald Borjas',y:2024,r:['p'],url:yt('Ronald Borjas Atado a Tu Amor'),yt:'',img:''},
+ {t:'Solo Quiero Tu Amor',a:'Luis Enrique',r:['p'],url:yt('Luis Enrique Solo Quiero Tu Amor'),yt:'',img:''},
+ {t:'El Maleducado',a:'Jorge Luis Chacín y SanLuis',r:['p'],url:yt('Jorge Luis Chacin SanLuis El Maleducado'),yt:'',img:''},
+ {t:'Enamorado',a:'Jorge Luis Chacín',r:['a'],url:yt('Jorge Luis Chacin Enamorado'),yt:'',img:''},
+ {t:'Los Pikis: Éxitos de Salsa Erótica, Vol. 1',a:'Ronald Borjas, Nando de la Gente y Adelmo Gauna',r:['p','c'],url:yt('Los Pikis Exitos de Salsa Erotica Vol 1'),yt:'',img:''},
+ {t:'Los Pikis: Éxitos de Salsa Erótica, Vol. 2',a:'Ronald Borjas, Nando de la Gente y Adelmo Gauna',r:['p'],url:yt('Los Pikis Exitos de Salsa Erotica Vol 2'),yt:'',img:''},
+ {t:'Desnuda (en vivo)',a:'Ronald Borjas',r:['p'],url:yt('Ronald Borjas Desnuda en vivo'),yt:'',img:''},
+ {t:'Un Beso y una Flor',a:'Samuel Rosado',r:['p'],url:yt('Samuel Rosado Un beso y una flor'),yt:'',img:''},
+ {t:'Prefiero Ser La Otra (versión ranchera)',a:'Enrique Ramil y Karina',r:['p'],url:yt('Enrique Ramil Karina Prefiero Ser La Otra Ranchera'),yt:'',img:''},
+ {t:'Ven a Mi Casa Esta Navidad',a:'Jonathan Moly',r:['p'],url:yt('Jonathan Moly Ven a Mi Casa Esta Navidad'),yt:'',img:''},
+ {t:'El Que Te Amaba',a:'Marc Anthony · Pa’lla Voy',y:2022,r:['c'],url:yt('Marc Anthony El Que Te Amaba'),yt:'',img:''},
+ {t:'Te Doy Mi Voz',a:'Johann Morales',y:2014,r:['c'],url:yt('Johann Morales Te Doy Mi Voz'),yt:'',img:''}
+];
+const R={p:['Producción','Production'],c:['Composición','Songwriting'],a:['Arreglos','Arranging']};
+tracks.forEach(k=>{k.es=k.r.map(x=>R[x][0]).join(' y ')+(k.y?' · '+k.y:'');k.en=k.r.map(x=>R[x][1]).join(' & ')+(k.y?' · '+k.y:'')});
+let filt='all',showAll=false;
+const hues=[[45,107,255],[124,196,255],[90,70,255],[20,160,255],[60,120,200]];
+const cover=(k,i)=>k.img?`<img src="${esc(k.img)}" alt="">`:`<span class="gen" style="--c:rgb(${hues[i%hues.length]})">${esc(k.t.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join(''))}</span>`;
+const svcs=[
+ {es:['Producción musical','Del demo al master: producción, programación y sonido para sencillos y discos.'],en:['Music production','From demo to master: production, programming and sound for singles and albums.'],ic:'<rect x="3" y="5" width="3" height="14" rx="1" fill="#fff"/><rect x="10" y="9" width="3" height="10" rx="1" fill="#fff"/><rect x="17" y="3" width="3" height="16" rx="1" fill="#fff"/>'},
+ {es:['Dirección de banda','Montaje del show, ensayos y dirección en vivo desde los teclados.'],en:['Band direction','Show building, rehearsals and live direction from the keys.'],ic:'<path d="M4 20L18 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="5" r="3" fill="#fff"/>'},
+ {es:['Arreglos','Arreglos para banda, cuerdas y vientos que le dan identidad a cada tema.'],en:['Arranging','Arrangements for band, strings and horns that give each song its identity.'],ic:'<path d="M8 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6" cy="18" r="3" fill="#fff"/><circle cx="17" cy="16" r="3" fill="#fff"/>'},
+ {es:['Programación para shows','Secuencias, playback y sistemas de tarima listos para cada noche.'],en:['Show programming','Sequences, playback and stage rigs ready for every night.'],ic:'<rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 21h8" stroke="#fff" stroke-width="2.2"/>'}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement;
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+let cur=0;
+
+const bars='<div class="meter" aria-hidden="true">'+Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s"></i>`).join('')+'</div>';
+const renderNow=()=>{
+  const k=tracks[cur];
+  document.getElementById('now').innerHTML=`<div class="art">${cover(k,cur)}</div>${bars}<small><span lang="es">Destacado</span><span lang="en">Featured</span></small><h3>${esc(k.t)}</h3><p class="by">${esc(k.a)} · <span lang="es">${esc(k.es)}</span><span lang="en">${esc(k.en)}</span></p><a class="btn fill" id="go" href="${esc(k.url)}" target="_blank" rel="noopener"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg><span lang="es">Reproducir</span><span lang="en">Play</span></a>`;
+  document.getElementById('go').onclick=play;
+};
+const play=e=>{
+  const k=tracks[cur],st=document.getElementById('stage');
+  if(k.yt&&!framed){e&&e.preventDefault();st.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(k.yt)}?autoplay=1" title="${esc(k.t)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;return}
+  st.classList.add('playing');setTimeout(()=>st.classList.remove('playing'),2600);
+};
+const renderList=()=>{
+  const vis=tracks.map((k,i)=>[k,i]).filter(([k])=>filt==='all'||k.r.includes(filt));
+  const shown=showAll?vis:vis.slice(0,6);
+  const mb=document.getElementById('more');mb.hidden=vis.length<=6;mb.querySelector('[lang=es]').textContent=showAll?'Ver menos':'Ver todas ('+vis.length+')';mb.querySelector('[lang=en]').textContent=showAll?'Show less':'Show all ('+vis.length+')';
+  document.getElementById('chips').innerHTML=[['all','Todo','All'],['p','Producción','Production'],['c','Composición','Songwriting'],['a','Arreglos','Arranging']].map(([v,e,n])=>`<button data-f="${v}" aria-pressed="${filt===v}"><span lang="es">${e}</span><span lang="en">${n}</span></button>`).join('');
+  document.getElementById('list').innerHTML=shown.map(([k,i])=>`<button class="trk" data-i="${i}" aria-current="${i===cur}"><span class="pl">${cover(k,i)}<i><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></i></span><span><b>${esc(k.t)}</b><span class="m">${esc(k.a)}</span></span><em><span lang="es">${esc(k.es)}</span><span lang="en">${esc(k.en)}</span></em></button>`).join('');
+};
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;cur=+b.dataset.i;const st=document.getElementById('stage');if(!st.querySelector('#now')){st.innerHTML='<img src="g-spot.jpg" alt=""><div class="now" id="now"></div>'}renderList();renderNow();st.scrollIntoView({block:'nearest',behavior:'smooth'})});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;showAll=false;renderList()});
+document.getElementById('more').addEventListener('click',()=>{showAll=!showAll;renderList()});
+renderList();renderNow();
+
+document.getElementById('cards').innerHTML=svcs.map(s=>`<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${s.ic}</svg></div><h3><span lang="es">${s.es[0]}</span><span lang="en">${s.en[0]}</span></h3><p><span lang="es">${s.es[1]}</span><span lang="en">${s.en[1]}</span></p></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.getElementById('l-es').setAttribute('aria-pressed',l==='es');document.getElementById('l-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('jm-lang',l)}catch(e){}};
+document.getElementById('l-es').onclick=()=>setLang('es');
+document.getElementById('l-en').onclick=()=>setLang('en');
+try{const s=localStorage.getItem('jm-lang');if(s)setLang(s)}catch(e){}
+
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);
+document.getElementById('gn').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const ok=document.getElementById('ok');ok.style.display='block';
+  const es=root.dataset.lang==='es';
+  if(!v('nm')||!/.+@.+\..+/.test(v('em'))){ok.textContent=es?'Escribe tu nombre y un email válido.':'Please add your name and a valid email.';return}
+  if(!EMAIL){ok.textContent=es?'Gracias. El formulario se activará cuando se conecte el correo de contacto.':'Thank you. The form will be active once the contact email is connected.';return}
+  const body=`${v('ms')}\n\n${v('nm')} · ${v('em')}\n${v('tp')} · ${v('dt')}`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Proyecto: '+v('tp'))}&body=${encodeURIComponent(body)}`;
+  ok.textContent=es?'Se abrió tu correo con el mensaje listo para enviar.':'Your email app opened with the message ready to send.';
+});
+}
+</script>
+</body>
+</html>
